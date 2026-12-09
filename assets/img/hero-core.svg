@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d5afe"/><stop offset=".5" stop-color="#7c4dff"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="amp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffb547"/>
+    </linearGradient>
+    <radialGradient id="core" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#8fa2ff"/><stop offset=".45" stop-color="#3d5afe"/><stop offset="1" stop-color="#1a1f5c"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7c4dff" stop-opacity=".55"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .spin{transform-origin:260px 260px;animation:spin 36s linear infinite}
+      .spin2{transform-origin:260px 260px;animation:spin 24s linear infinite reverse}
+      .spin3{transform-origin:260px 260px;animation:spin 16s linear infinite}
+      .breathe{transform-origin:260px 260px;animation:breathe 4s ease-in-out infinite}
+      .dash{stroke-dasharray:6 10;animation:dash 6s linear infinite}
+      .blink{animation:blink 2.4s ease-in-out infinite}
+      .b2{animation-delay:.8s}.b3{animation-delay:1.6s}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      @keyframes breathe{50%{transform:scale(1.06)}}
+      @keyframes dash{to{stroke-dashoffset:-160}}
+      @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+  </defs>
+
+  <circle cx="260" cy="260" r="250" fill="url(#halo)"/>
+
+  <!-- 바깥 궤도 -->
+  <g class="spin">
+    <circle cx="260" cy="260" r="228" stroke="url(#g)" stroke-opacity=".35" stroke-width="1.5" class="dash"/>
+    <circle cx="260" cy="32" r="9" fill="#22d3ee"/>
+    <circle cx="488" cy="260" r="6" fill="#7c4dff"/>
+    <circle cx="99" cy="421" r="7" fill="#3d5afe"/>
+    <rect x="410" y="400" width="34" height="24" rx="6" fill="#0c1329" stroke="#22d3ee" stroke-opacity=".7"/>
+    <path d="M418 412h18M418 418h11" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    <rect x="58" y="110" width="34" height="42" rx="6" fill="#0c1329" stroke="#7c4dff" stroke-opacity=".8"/>
+    <path d="M66 122h18M66 130h18M66 138h11" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 중간 궤도 -->
+  <g class="spin2">
+    <circle cx="260" cy="260" r="170" stroke="#ffffff" stroke-opacity=".14" stroke-width="1"/>
+    <circle cx="260" cy="90" r="5" fill="#ff7a45"/>
+    <circle cx="407" cy="345" r="5" fill="#22d3ee"/>
+    <circle cx="113" cy="345" r="5" fill="#a78bfa"/>
+    <path d="M260 90L407 345L113 345Z" stroke="url(#g)" stroke-opacity=".35" stroke-width="1"/>
+  </g>
+
+  <!-- 안쪽 궤도 -->
+  <g class="spin3">
+    <circle cx="260" cy="260" r="118" stroke="url(#g)" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round"/>
+    <circle cx="378" cy="260" r="4" fill="#fff"/>
+  </g>
+
+  <!-- 중심: AI 코어 -->
+  <g class="breathe">
+    <circle cx="260" cy="260" r="86" fill="url(#core)"/>
+    <circle cx="260" cy="260" r="86" stroke="#fff" stroke-opacity=".25"/>
+    <path d="M196 236c22-30 70-44 108-22" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    <text x="260" y="290" text-anchor="middle" font-family="Pretendard, -apple-system, Arial, sans-serif" font-size="92" font-weight="900" fill="url(#amp)">&amp;</text>
+  </g>
+
+  <!-- 신호 점 -->
+  <circle class="blink" cx="150" cy="200" r="3" fill="#22d3ee"/>
+  <circle class="blink b2" cx="372" cy="170" r="3" fill="#ffb547"/>
+  <circle class="blink b3" cx="330" cy="392" r="3" fill="#a78bfa"/>
+</svg>

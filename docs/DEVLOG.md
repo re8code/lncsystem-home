@@ -4,4 +4,5 @@
 
 ## 2026-12-09
 
+- **v0.02 (mba)** — 사이트 제작(Phase 1). 한국어 6쪽+404, 영어 6쪽. Swiper 히어로·단계·장면 슬라이더, AOS, 캔버스 점 연결 배경, 애니메이션 SVG 4종, 글자 로고·파비콘·OG 이미지. CNAME·robots·sitemap. ARCHITECTURE ADR-010(메뉴·푸터 JS 주입)·ADR-011(CDN 실패 대비). 상세: `report/2026-12-09-site-build.md`
 - **v0.01 (mba)** — 저장소 시작. 방향 논의 결과를 문서로 정리: PRD(목적·법정 공고 요건·회사 정보·페이지 구성·콘텐츠 원칙), ARCHITECTURE(기술 스택·ADR-001~009), DEV_PLAN(Phase 0~4), ACCOUNT_COST, CHANGE_DEVICE, `.gitignore`. `CLAUDE.md`에 프로젝트 개요·콘텐츠 원칙 절 추가. 상세: `report/2026-12-09-docs-setup.md`

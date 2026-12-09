@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — 아키텍처·설계 결정
 
-- 최초 작성: 2026-12-09 (제작 전 결정 사항 정리)
+- 최종 갱신: 2026-12-09 (Phase 1 제작 — 실제 구조 반영, ADR-010·011 추가) · 최초 작성: 2026-12-09 (제작 전 결정 사항 정리)
 
 ## 1. 기술 스택
 
@@ -10,25 +10,28 @@
 | 스타일 | 직접 작성한 CSS (`assets/css/`) | Tailwind Play CDN은 운영용이 아니고 FOUC가 있어 쓰지 않는다 |
 | 폰트 | Pretendard Variable (jsDelivr CDN) | |
 | 스크립트 | Vanilla JS | |
-| 동적 요소 | **Swiper 11**(슬라이드), **AOS 2.3.x**(스크롤 애니메이션) — CDN | CDN을 못 받아도 내용이 숨지 않도록 대비한다(AOS는 로드 실패 시 `data-aos` 제거) |
+| 동적 요소 | **Swiper 11**(히어로 페이드 슬라이드·단계·장면 슬라이더), **AOS 2.3.4**(스크롤 등장), 캔버스 점 연결 배경, CSS 애니메이션(흐르는 띠·궤도·빛 덩어리·선 그리기), 애니메이션 내장 SVG — CDN | CDN을 못 받아도 내용이 숨지 않도록 대비한다(AOS는 로드 실패 시 `data-aos` 제거) |
 | 이미지 | 직접 그린 SVG 일러스트(애니메이션 포함) | ADR-008 |
 | 호스팅 | **GitHub Pages** (`re8code/lncsystem-home`, 공개 저장소, `main` 브랜치 루트) + `CNAME` | ADR-002 |
 | 도메인·DNS | `lncsystem.com` — 가비아 등록·가비아 DNS | A 레코드 4개 + `www` CNAME |
 | 로컬 미리보기 | `python3 -m http.server` | |
 
-## 2. 사이트 구조 (예정)
+## 2. 사이트 구조
 
 ```
-/                 한국어 (기본)
+/                     한국어 (기본)
   index.html  about.html  technology.html  solutions.html  notice.html  contact.html  404.html
-/en/              영어 — 같은 파일 이름
-/assets/css/      스타일
-/assets/js/       공통 스크립트
-/assets/img/      SVG 일러스트·로고·파비콘, OG 이미지
-CNAME             lncsystem.com
+/en/                  영어 — 같은 파일 이름 (404 제외)
+/assets/css/style.css 전체 스타일 (디자인 토큰은 :root)
+/assets/js/site.js    상단 메뉴·모바일 메뉴·푸터 주입, 문구 사전(ko/en), 메일 링크, 스크롤·애니메이션·Swiper 초기화
+/assets/img/          hero-core.svg · gongmu.svg · tuchal.svg · expand.svg (애니메이션 SVG), logo.svg · favicon.svg, og.png(1200×630)
+CNAME · .nojekyll · robots.txt · sitemap.xml
 ```
 
-- 상단 메뉴·푸터를 페이지마다 어떻게 공유할지(JS 주입 vs 페이지별 복제 vs 생성 스크립트)는 **제작 단계에서 결정**하고 ADR로 남긴다.
+- 각 페이지는 `<body data-page="…">` 로 자기 이름을 알리고, `#site-header`·`#site-footer` 자리에 `site.js`가 메뉴·푸터를 넣는다(ADR-010).
+- 회사 정보(대표자·주소)와 문의 메일은 **`site.js`의 문구 사전과 회사 소개·문의 페이지 표** 두 곳에 있다. 바꿀 때 함께 고친다.
+- 공고 게시: `notice.html`(과 `en/notice.html`)의 표에 줄을 추가한다. 방법은 파일 안 주석에 있다.
+- OG 이미지는 headless Chrome으로 HTML을 찍어 만들었다(원본 HTML은 저장소에 두지 않음 — 다시 만들 때 `report/2026-12-09-site-build.md` 참고).
 
 ## 3. 배포 흐름
 
@@ -85,3 +88,12 @@ CNAME             lncsystem.com
 ### ADR-009 문의는 메일 버튼, 임시 개인 메일 (2026-12-09)
 - 결정: 문의 폼 대신 `mailto` 버튼. 주소는 임시로 `triwon20@gmail.com`(사용자). 본문에 주소를 글자로 노출하지 않는다.
 - 도메인 메일이 생기면 주소만 바꾼다.
+
+### ADR-010 상단 메뉴·푸터는 `site.js`가 넣는다 (2026-12-09)
+- 검토: 페이지마다 복제 / 생성 스크립트(빌드) / JS 주입.
+- 결정: **JS 주입.** 13개 페이지의 메뉴·푸터를 한 곳에서 고칠 수 있고 빌드 단계가 없다.
+- 대가: JS가 꺼진 환경에서는 메뉴가 없다 → 각 페이지에 `<noscript>` 간이 메뉴를 두어 **'공고' 링크는 항상 남게** 했다. 홈 본문에도 전자공고 띠를 둔다.
+
+### ADR-011 CDN이 실패해도 내용은 보인다 (2026-12-09)
+- AOS를 못 받으면 `data-aos` 속성을 지워 숨겨진 요소가 그대로 보이게 한다. Swiper를 못 받으면 히어로는 첫 슬라이드만 보인다.
+- `prefers-reduced-motion` 사용자는 애니메이션·자동 재생을 끈다.
