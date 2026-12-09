@@ -13,7 +13,8 @@
 | 동적 요소 | **Swiper 11**(히어로 페이드 슬라이드·단계·장면 슬라이더), **AOS 2.3.4**(스크롤 등장), 캔버스 점 연결 배경, CSS 애니메이션(흐르는 띠·궤도·빛 덩어리·선 그리기), 애니메이션 내장 SVG — CDN | CDN을 못 받아도 내용이 숨지 않도록 대비한다(AOS는 로드 실패 시 `data-aos` 제거) |
 | 이미지 | 직접 그린 SVG 일러스트(애니메이션 포함) | ADR-008 |
 | 호스팅 | **GitHub Pages** (`re8code/lncsystem-home`, 공개 저장소, `main` 브랜치 루트) + `CNAME` | ADR-002 |
-| 도메인·DNS | `lncsystem.com` — 가비아 등록·가비아 DNS | A 레코드 4개 + `www` CNAME |
+| 도메인·DNS | `lncsystem.com` — 가비아 등록·가비아 DNS(`ns.gabia.co.kr`) | A `@` 185.199.108~111.153 4개 + CNAME `www` → `re8code.github.io.` (2026-12-09 설정). `lncsystem.co.kr`은 가비아 **유동 포워딩**(meta refresh)으로 `https://lncsystem.com`에 연결 — `.co.kr`은 HTTPS 인증서 없음 |
+| HTTPS | GitHub Pages 자동 인증서(Let's Encrypt, 자동 갱신) · HTTPS 강제 켬 | 2026-12-09 발급 |
 | 로컬 미리보기 | `python3 -m http.server` | |
 
 ## 2. 사이트 구조
@@ -97,3 +98,8 @@ CNAME · .nojekyll · robots.txt · sitemap.xml
 ### ADR-011 CDN이 실패해도 내용은 보인다 (2026-12-09)
 - AOS를 못 받으면 `data-aos` 속성을 지워 숨겨진 요소가 그대로 보이게 한다. Swiper를 못 받으면 히어로는 첫 슬라이드만 보인다.
 - `prefers-reduced-motion` 사용자는 애니메이션·자동 재생을 끈다.
+
+### ADR-012 `lncsystem.co.kr`은 유동 포워딩 (2026-12-09)
+- 검토: 고정 포워딩(주소를 `.co.kr`로 가리고 프레임으로 보여 줌) / 유동 포워딩(주소창이 `.com`으로 바뀜).
+- 결정: **유동 포워딩.** 등기된 공고 주소는 `lncsystem.com` 하나이고, 프레임 방식은 HTTPS·검색·링크 공유에서 문제가 생긴다.
+- 한계: `https://lncsystem.co.kr`은 인증서가 없어 열리지 않는다(`http://`만 넘어감). 필요하면 나중에 Cloudflare 등으로 옮겨 해결한다.

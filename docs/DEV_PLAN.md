@@ -23,17 +23,19 @@
 | P1-6 | 동적 요소: Swiper(히어로·솔루션 화면), AOS, CDN 실패 대비, `prefers-reduced-motion` | ✅ |
 | P1-7 | 브라우저 확인 (데스크톱·모바일 폭, 링크·언어 전환) | ✅ |
 
-## Phase 2 — 배포·오픈 (목표 2026-12-10)
+## Phase 2 — 배포·오픈 (2026-12-09 밤 오픈 ✅)
 
 | # | 작업 | 담당 | 상태 |
 |---|---|---|---|
-| P2-1 | 가비아 DNS: A 레코드 4개(`185.199.108~111.153`) + `www` CNAME `re8code.github.io.` | 사용자 | ⬜ |
+| P2-1 | 가비아 DNS: A 레코드 4개(`185.199.108~111.153`) + `www` CNAME `re8code.github.io.` | 사용자 | ✅ |
 | P2-2 | (권장) GitHub 계정 설정에서 `lncsystem.com` 도메인 소유 확인(TXT) | 사용자 | ⬜ |
-| P2-3 | `dev` → `main` 병합 (**사용자 지시 필요**) | Claude | ⬜ |
+| P2-3 | `dev` → `main` 병합 (**사용자 지시 필요**) | Claude | ✅ |
 | P2-3a | 영문 표기 확인: 대표자 로마자(현재 `Seongwon Lee`), 서비스 영문명(현재 `Lee&Cha Gongmu`·`Lee&Cha Tuchal`) | 사용자 | ⬜ |
 | P2-3b | 공고 방법 안내 문구가 실제 정관 문구와 같은지 확인 | 사용자 | ⬜ |
-| P2-4 | GitHub Pages 활성화(`main` / root) · 사용자 도메인 · HTTPS 강제 | 사용자/Claude | ⬜ |
-| P2-5 | 오픈 확인: `https://lncsystem.com`·`www` 리디렉트·공고 메뉴 노출 | Claude | ⬜ |
+| P2-4 | GitHub Pages 활성화(`main` / root) · 사용자 도메인 · HTTPS 강제 | 사용자/Claude | ✅ |
+| P2-6 | `lncsystem.co.kr` → `https://lncsystem.com` 유동 포워딩 (가비아) | Claude | ✅ |
+| P2-7 | 카카오톡 등 링크 미리보기(OG) 태그 보강 | Claude | ✅ |
+| P2-5 | 오픈 확인: `https://lncsystem.com`·`www` 리디렉트·공고 메뉴 노출 | Claude | ✅ |
 
 ## Phase 3 — 법인 설립 후 정비
 
