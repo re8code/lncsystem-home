@@ -33,7 +33,7 @@
 | P2-3a | 영문 표기 확인: 대표자 로마자(현재 `Seongwon Lee`), 서비스 영문명(현재 `Lee&Cha Gongmu`·`Lee&Cha Tuchal`) | 사용자 | ⬜ |
 | P2-3b | 공고 방법 안내 문구가 실제 정관 문구와 같은지 확인 | 사용자 | ⬜ |
 | P2-4 | GitHub Pages 활성화(`main` / root) · 사용자 도메인 · HTTPS 강제 | 사용자/Claude | ✅ |
-| P2-6 | `lncsystem.co.kr` → `https://lncsystem.com` 유동 포워딩 (가비아) | Claude | ✅ |
+| P2-6 | `lncsystem.co.kr` → `https://lncsystem.com` — 처음엔 가비아 유동 포워딩, 같은 날 리디렉트 저장소 + HTTPS로 교체(ADR-013) | Claude | ✅ |
 | P2-7 | 카카오톡 등 링크 미리보기(OG) 태그 보강 | Claude | ✅ |
 | P2-5 | 오픈 확인: `https://lncsystem.com`·`www` 리디렉트·공고 메뉴 노출 | Claude | ✅ |
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | P3-1 | 사업자등록번호·상세 주소 푸터 반영 | ⬜ |
 | P3-2 | 도메인 등록인 법인 명의 변경 | ⬜ |
-| P3-3 | GitHub 저장소 법인 조직으로 이관 + DNS `www` CNAME 수정 | ⬜ |
+| P3-3 | GitHub 저장소 2개(`lncsystem-home`·`lncsystem-co-kr`) 법인 조직으로 이관 + 두 도메인의 DNS `www` CNAME 수정 | ⬜ |
 | P3-4 | 도메인 메일 도입 여부 결정 → 문의 메일 교체 | ⬜ |
 
 ## Phase 4 — 이후

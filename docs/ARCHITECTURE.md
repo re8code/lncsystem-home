@@ -13,7 +13,7 @@
 | 동적 요소 | **Swiper 11**(히어로 페이드 슬라이드·단계·장면 슬라이더), **AOS 2.3.4**(스크롤 등장), 캔버스 점 연결 배경, CSS 애니메이션(흐르는 띠·궤도·빛 덩어리·선 그리기), 애니메이션 내장 SVG — CDN | CDN을 못 받아도 내용이 숨지 않도록 대비한다(AOS는 로드 실패 시 `data-aos` 제거) |
 | 이미지 | 직접 그린 SVG 일러스트(애니메이션 포함) | ADR-008 |
 | 호스팅 | **GitHub Pages** (`re8code/lncsystem-home`, 공개 저장소, `main` 브랜치 루트) + `CNAME` | ADR-002 |
-| 도메인·DNS | `lncsystem.com` — 가비아 등록·가비아 DNS(`ns.gabia.co.kr`) | A `@` 185.199.108~111.153 4개 + CNAME `www` → `re8code.github.io.` (2026-12-09 설정). `lncsystem.co.kr`은 가비아 **유동 포워딩**(meta refresh)으로 `https://lncsystem.com`에 연결 — `.co.kr`은 HTTPS 인증서 없음 |
+| 도메인·DNS | `lncsystem.com` — 가비아 등록·가비아 DNS(`ns.gabia.co.kr`) | A `@` 185.199.108~111.153 4개 + CNAME `www` → `re8code.github.io.` (2026-12-09 설정). `lncsystem.co.kr`은 리디렉트 전용 저장소 `re8code/lncsystem-co-kr`의 GitHub Pages로 연결(같은 A 4개 + www CNAME) → `https://lncsystem.com` (ADR-013) |
 | HTTPS | GitHub Pages 자동 인증서(Let's Encrypt, 자동 갱신) · HTTPS 강제 켬 | 2026-12-09 발급 |
 | 로컬 미리보기 | `python3 -m http.server` | |
 
@@ -102,4 +102,11 @@ CNAME · .nojekyll · robots.txt · sitemap.xml
 ### ADR-012 `lncsystem.co.kr`은 유동 포워딩 (2026-12-09)
 - 검토: 고정 포워딩(주소를 `.co.kr`로 가리고 프레임으로 보여 줌) / 유동 포워딩(주소창이 `.com`으로 바뀜).
 - 결정: **유동 포워딩.** 등기된 공고 주소는 `lncsystem.com` 하나이고, 프레임 방식은 HTTPS·검색·링크 공유에서 문제가 생긴다.
-- 한계: `https://lncsystem.co.kr`은 인증서가 없어 열리지 않는다(`http://`만 넘어감). 필요하면 나중에 Cloudflare 등으로 옮겨 해결한다.
+- 한계: `https://lncsystem.co.kr`은 인증서가 없어 경고가 뜬다(`http://`만 넘어감).
+- **같은 날 ADR-013으로 대체.**
+
+### ADR-013 `lncsystem.co.kr`은 리디렉트 전용 GitHub Pages 저장소로 (2026-12-09, ADR-012 대체)
+- 문제: 가비아 무료 포워딩은 HTTPS가 안 되어 `https://lncsystem.co.kr`에서 인증서 경고가 뜬다.
+- 검토: A. 리디렉트 전용 저장소 + GitHub Pages(무료, 자동 인증서) / B. 가비아 유료 SSL / C. Cloudflare 이전 / D. 그대로 둠.
+- 결정: **A** (사용자). 공개 저장소 `re8code/lncsystem-co-kr`에 `index.html`·`404.html`(즉시 `https://lncsystem.com`으로 이동, 경로 유지, `noindex`)과 `CNAME`(lncsystem.co.kr)만 둔다. 가비아 포워딩은 해지하고 `.com`과 같은 DNS 레코드를 넣었다.
+- 대가: 법인 이관 대상 저장소가 하나 늘어난다(`ACCOUNT_COST.md`).
