@@ -2,6 +2,10 @@
 
 최신 항목이 위에 온다. 상세는 `report/`.
 
+## 2026-12-15
+
+- **v0.06 (mba)** — 저장소 위치를 `~/recode-ai/lncsystem-home` → `~/lncsys/lncsystem-home`으로 이동(사용자 지시). 문서의 경로 참조 수정. 사이트 파일 변경 없음. 상세: `report/2026-12-15-move-repo.md`
+
 ## 2026-12-09
 
 - **v0.05 (mba)** — `lncsystem.co.kr` HTTPS: 리디렉트 전용 저장소 `re8code/lncsystem-co-kr` 생성·Pages, 가비아 포워딩 해지 → `.com`과 같은 DNS 레코드(ADR-013, ADR-012 대체). 상세: `report/2026-12-09-launch.md`

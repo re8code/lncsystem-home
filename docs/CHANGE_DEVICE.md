@@ -3,6 +3,8 @@
 - 최초 작성: 2026-12-09
 - 장비를 옮기면 다른 작업보다 이 절차를 먼저 진행하고, 끝나면 전체 문서 정합성을 확인한다 (`CLAUDE.md` 제1원칙).
 
+- **저장소 위치: 모든 장비에서 `~/lncsys/lncsystem-home`** (2026-12-15 사용자 지시, 예전 `~/recode-ai/lncsystem-home`). `mba`는 이동 완료. 예전 위치에 있는 장비는 폴더째 `mv`로 옮기고 §4를 따른다.
+
 ## 1. 이동 전 (떠나는 장비)
 
 - [ ] `git status` 깨끗함, 로컬에만 있는 커밋 없음 (`git log origin/dev..dev`).
@@ -11,7 +13,7 @@
 
 ## 2. 이동 후 (새 장비)
 
-- [ ] `git clone` 뒤 **로컬 `dev` 브랜치 확인**, 없으면 `origin/dev`를 받아 `dev`로 체크아웃.
+- [ ] `~/lncsys/lncsystem-home`에 `git clone`한 뒤 **로컬 `dev` 브랜치 확인**, 없으면 `origin/dev`를 받아 `dev`로 체크아웃.
 - [ ] `scutil --get ComputerName`으로 장비 확인 → 커밋 메시지의 장비명(§5) 결정.
 - [ ] `gh auth status` — push 권한 확인.
 - [ ] 로컬 미리보기: `python3 -m http.server` 로 띄워 `/index.html`·`/en/index.html` 이 열리는지 확인.
@@ -26,8 +28,8 @@
 
 ## 4. 저장소 밖 상태
 
-- Claude Code는 절대경로를 키로 세션 이력·메모리를 보관한다(`~/.claude/projects/-Users-won-recode-ai-lncsystem-home/`). 경로가 바뀌면 형제 저장소 `../home/docs/CHANGE_DEVICE.md` §3~4의 이관 절차를 따른다.
-- 형제 저장소 참조: 이 저장소 문서는 `../corpsetup`을 근거로 가리킨다. 새 장비에도 같은 상위 폴더(`~/recode-ai/`)에 두는 것을 권장한다.
+- Claude Code는 절대경로를 키로 세션 이력·메모리를 보관한다(`~/.claude/projects/-Users-won-lncsys-lncsystem-home/`). 경로가 바뀌면 `~/recode-ai/home/docs/CHANGE_DEVICE.md` §3~4의 이관 절차를 따른다.
+- 형제 저장소 참조: 이 저장소 문서는 `../corpsetup`을 근거로 가리킨다. 새 장비에도 같은 상위 폴더(`~/lncsys/`)에 두는 것을 권장한다.
 
 ## 5. 장비명
 
