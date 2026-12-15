@@ -29,6 +29,8 @@
 ## 4. 저장소 밖 상태
 
 - Claude Code는 절대경로를 키로 세션 이력·메모리를 보관한다(`~/.claude/projects/-Users-won-lncsys-lncsystem-home/`). 경로가 바뀌면 `~/recode-ai/home/docs/CHANGE_DEVICE.md` §3~4의 이관 절차를 따른다.
+  - 이동을 실행한 세션의 기록은 종료할 때까지 옛 경로 폴더에 이어서 쌓인다. **세션을 종료한 뒤 새 경로의 첫 세션에서** 원본으로 사본을 다시 덮어 일치를 확인하고, 그다음에 옛 폴더를 지운다.
+  - `~/.claude.json`(`projects`·`githubRepoPaths`)과 `~/.claude/history.jsonl`(`project`)의 옛 경로도 함께 정리한다.
 - 형제 저장소 참조: 이 저장소 문서는 `../corpsetup`을 근거로 가리킨다. 새 장비에도 같은 상위 폴더(`~/lncsys/`)에 두는 것을 권장한다.
 
 ## 5. 장비명
