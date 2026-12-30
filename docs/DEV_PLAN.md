@@ -7,7 +7,7 @@
 
 | # | 작업 | 상태 |
 |---|---|---|
-| P0-1 | 형제 저장소(`corpsetup`·서비스 저장소) 검토, 방향 논의 | ✅ |
+| P0-1 | 형제 저장소(`company`·서비스 저장소) 검토, 방향 논의 | ✅ |
 | P0-2 | 저장소 공개 전환 (사용자) | ✅ |
 | P0-3 | 7개 문서 구성 (PRD·ARCHITECTURE·DEV_PLAN·DEVLOG·CHANGE_DEVICE·ACCOUNT_COST) | ✅ |
 
